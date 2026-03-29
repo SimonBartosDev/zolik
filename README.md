@@ -1,36 +1,31 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Žolík
 
-## Getting Started
+Online multiplayer Slovak card game (rummy variant). Play with 2-6 friends in real time.
 
-First, run the development server:
+**Play now: [zolik-red.vercel.app](https://zolik-red.vercel.app)**
+
+## Rules
+
+- 2 standard decks + 4 jokers (108 cards)
+- Form melds: runs of the same suit or sets of the same rank (min 3 cards)
+- First laydown requires 51+ points and at least one pure sequence
+- Turn: Draw → Play (meld, lay off, swap joker) → Discard
+- Jokers are wild (50 penalty points if left in hand)
+- Scoring: A=15, J/Q/K=10, 2-10=face value, Joker=50
+- Game ends when someone reaches 500 points — lowest score wins
+
+## Tech Stack
+
+- Next.js (App Router)
+- Tailwind CSS
+- Upstash Redis (shared game state)
+- Deployed on Vercel
+
+## Development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Requires `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` environment variables (create a free database at [console.upstash.com](https://console.upstash.com)).
